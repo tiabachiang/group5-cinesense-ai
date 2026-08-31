@@ -179,33 +179,34 @@ with st.sidebar:
 
     st.markdown("### Analysis mode")
     analysis_mode = st.radio(
-        "Choose how reviews will be submitted:",
-        options=["Single Review", "Batch Processing"],
+        "Select how you want to analyse reviews:",
+        options=["Single Review Analysis", "Batch Review Analysis"],
         index=0,
     )
     st.divider()
-    st.caption("GROUP 5 · MSc Business Analytics")
-    st.caption("GloVe representation · Original LSTM")
+    st.caption("CineSenseAI")
+    st.caption("Powered by GloVe Embeddings + LSTM")
 
-    with st.expander("Model information"):
+    with st.expander("About the Model"):
         st.write(f"Model: `{model_filename}`")
-        st.write(f"Threshold: `{threshold:.3f}`")
-        st.write("Threshold source: `original 0.50 decision rule`")
+        st.write("Model Type: `Long Short-Term Memory (LSTM)`")
+        st.write("Text Representation: `GloVe Word Embeddings`")
+        st.write(f"Classification Threshold: `{threshold:.2f}`")
+        st.write("Dataset: `Stanford IMDB Movie Review Dataset`")
 
 
-st.title("Movie Review Sentiment Analysis")
+st.title("Movie Review Sentiment Analyser")
 st.write(
-    "Classify English-language movie reviews as positive or negative "
-    "using Group 5's GloVe-LSTM sentiment model."
-)
+    "AI-powered movie review sentiment classification. "
+    )
 
 
-if analysis_mode == "Single Review":
-    st.subheader("Single review entry")
+if analysis_mode == "Single Review Analysis":
+    st.subheader("Analyse a Single Review")
     review = st.text_area(
-        "Movie review",
+        "Enter Movie Review",
         height=200,
-        placeholder="Type or paste one movie review here...",
+        placeholder="Type or paste a movie review to analyse its sentiment...",
         key="single_review_text",
     )
 
@@ -218,7 +219,7 @@ if analysis_mode == "Single Review":
     )
 
     new_analysis_col.button(
-        "Analyse Another Review",
+        "New Review",
         use_container_width=True,
         on_click=clear_single_analysis,
     )
@@ -271,9 +272,8 @@ if analysis_mode == "Single Review":
 else:
     st.subheader("Batch processing from a file")
     st.write(
-        "Upload a CSV or Excel file containing a review-text column, "
-        "or a TXT file containing one review per line."
-    )
+        "Upload a CSV/Excel review file or a TXT file with one review per line. "
+            )
     uploaded_file = st.file_uploader(
         "Upload review file",
         type=["csv", "xlsx", "xls", "txt"],
@@ -322,13 +322,13 @@ else:
             batch_process_col, batch_new_col = st.columns([3, 1])
 
             process_clicked = batch_process_col.button(
-                "Process Batch",
+                "Analyse Batch",
                 type="primary",
                 use_container_width=True,
             )
 
             batch_new_col.button(
-                "Analyse Another Batch",
+                "New Batch Analysis",
                 use_container_width=True,
                 on_click=clear_batch_analysis,
             )
@@ -382,7 +382,7 @@ else:
 
         source_name = st.session_state.get("batch_source_name", "movie_reviews")
         st.download_button(
-            "Download Prediction Results (CSV)",
+            "Download Results (CSV)",
             data=results_df.to_csv(index=False).encode("utf-8-sig"),
             file_name=f"{source_name}_sentiment_predictions.csv",
             mime="text/csv",
@@ -393,6 +393,6 @@ else:
 
 st.divider()
 st.caption(
-    "Group 5 · Stanford IMDB dataset · GloVe word embeddings · "
-    "LSTM sentiment classification"
+    "CineSense AI  · Powered by GloVe + LSTM · "
+    "Trained on Stanford IMDB Movie Review Dataset"
 )
